@@ -323,3 +323,137 @@ a[data-zl-blocked] {
   .hero-echo-base.zl-wordmark,
   .hero-echo-outline.zl-wordmark { font-size: 470px; }
 }
+
+/* ── intro: DILUX [film] LANE, timed like the Sayooj build ─────────── */
+.eye-preloader { display: none !important; }
+
+html:not(.zl-done) main { visibility: hidden; }
+html:not(.zl-done) body { background: #090909; }
+
+.zl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #090909;
+  color: #f3f2ef;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.zl-intro-inner {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: clamp(40px, 9vw, 120px);
+  font-weight: 500;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  position: relative;
+}
+
+.zl-intro-start,
+.zl-intro-end {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.25em;
+  margin-bottom: -0.25em;
+}
+
+.zl-intro-start { justify-content: flex-end; }
+
+.zl-intro-letter {
+  display: block;
+  transform: translateY(150%);
+}
+
+.zl-intro-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 0;
+  position: relative;
+}
+
+.zl-intro-box-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 1.15em;
+  height: 95%;
+  position: relative;
+}
+
+.zl-intro-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.zl-intro-media video {
+  width: 100%;
+  min-width: 1.15em;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.zl-intro-skip {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(243, 242, 239, 0.2);
+  background: rgba(9, 9, 9, 0.4);
+  color: rgba(243, 242, 239, 0.7);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.zl-intro-skip:hover {
+  color: #f3f2ef;
+  border-color: rgba(243, 242, 239, 0.5);
+}
+
+/* footer wordmark: fully visible, sized like the Sayooj footer display type */
+.footer-wordmark-wrap {
+  overflow: visible !important;
+  padding-bottom: clamp(10px, 1.6vw, 26px);
+}
+
+.footer-wordmark {
+  font-size: clamp(64px, 17vw, 232px) !important;
+  line-height: 0.8 !important;
+}
+
+.footer-wordmark-char {
+  transform: none !important;
+}
+
+@media (max-width: 767px) {
+  .footer-wordmark {
+    font-size: clamp(52px, 20vw, 120px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zl-intro { display: none; }
+  html:not(.zl-done) main { visibility: visible; }
+}
