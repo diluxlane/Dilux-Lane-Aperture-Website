@@ -1,0 +1,325 @@
+/* Zyberlane credit layer for this concept showcase.
+   Loads after the site's own stylesheets; touches nothing in the original layout. */
+
+:root {
+  --zl-ink: #090909;
+  --zl-cream: #f3f2ef;
+  --zl-panel: #0b0b0b;
+  --zl-line: rgba(9, 9, 9, 0.14);
+  --zl-font: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Hold the original author's social links back until the credit layer swaps them. */
+.nav-social-links > a:not(.zl-link),
+.contact-socials > a:not(.zl-link),
+.footer-social-pills > a:not(.zl-link) {
+  display: none !important;
+}
+
+/* Links to the original author's own sites are shown as plain content. */
+a[data-zl-blocked] {
+  cursor: default;
+  text-decoration: none;
+}
+
+/* ── footer credit bar ─────────────────────────────────────────────── */
+.zl-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--zl-line);
+  font-family: var(--zl-font);
+}
+
+.zl-credit-note {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(9, 9, 9, 0.58);
+}
+
+.zl-credit-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zl-presented {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--zl-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(9, 9, 9, 0.32);
+  padding-bottom: 2px;
+  transition: border-color 0.22s ease, opacity 0.22s ease;
+}
+
+.zl-presented:hover {
+  border-color: var(--zl-ink);
+}
+
+.zl-presented span {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zl-presented:hover span {
+  transform: translate(2px, -2px);
+}
+
+.zl-info {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(9, 9, 9, 0.34);
+  background: none;
+  color: var(--zl-ink);
+  font-family: var(--zl-font);
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.zl-info:hover {
+  background: var(--zl-ink);
+  border-color: var(--zl-ink);
+  color: var(--zl-cream);
+}
+
+/* ── credits card ──────────────────────────────────────────────────── */
+.zl-card {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 40px);
+}
+
+.zl-card[hidden] {
+  display: none;
+}
+
+.zl-card-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 9, 0.62);
+  backdrop-filter: blur(3px);
+  animation: zl-fade 0.24s ease both;
+}
+
+.zl-card-panel {
+  position: relative;
+  width: min(660px, 100%);
+  max-height: min(82vh, 760px);
+  overflow-y: auto;
+  background: var(--zl-panel);
+  color: var(--zl-cream);
+  border-radius: 22px;
+  padding: clamp(22px, 3.4vw, 40px);
+  font-family: var(--zl-font);
+  animation: zl-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  -webkit-overflow-scrolling: touch;
+}
+
+@keyframes zl-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zl-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+.zl-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.zl-card-kicker {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 242, 239, 0.56);
+}
+
+.zl-card-title {
+  margin: 0;
+  font-family: var(--font-archivo, var(--zl-font));
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.zl-card-close {
+  flex: 0 0 auto;
+  border: 1px solid rgba(243, 242, 239, 0.34);
+  border-radius: 9999px;
+  background: none;
+  color: var(--zl-cream);
+  font-family: var(--zl-font);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.zl-card-close:hover {
+  background: var(--zl-cream);
+  color: var(--zl-ink);
+}
+
+.zl-card-block + .zl-card-block {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(243, 242, 239, 0.14);
+}
+
+.zl-card-block h3 {
+  margin: 0 0 10px;
+  font-family: var(--zl-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(243, 242, 239, 0.62);
+}
+
+.zl-card-block p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.62;
+  color: rgba(243, 242, 239, 0.86);
+}
+
+.zl-card-block p:last-child {
+  margin-bottom: 0;
+}
+
+.zl-credits-list {
+  margin: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.zl-credits-list div {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.zl-credits-list dt {
+  flex: 0 0 40%;
+  color: rgba(243, 242, 239, 0.56);
+}
+
+.zl-credits-list dd {
+  margin: 0;
+  color: var(--zl-cream);
+}
+
+/* ── demo-form note ────────────────────────────────────────────────── */
+.zl-form-note {
+  margin: 16px 0 0;
+  max-width: 54ch;
+  font-family: var(--zl-font);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.66);
+  transition: color 0.3s ease;
+}
+
+.zl-form-note a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zl-form-note.is-flash {
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .zl-credit {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .zl-credits-list div {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .zl-credits-list dt {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zl-card-panel,
+  .zl-card-veil {
+    animation: none;
+  }
+}
+
+/* ── hero wordmark: his name in the original's slot ─────────────────── */
+.hero-echo-base.zl-wordmark,
+.hero-echo-outline.zl-wordmark {
+  position: absolute;
+  left: -85.5px;
+  top: 560px;
+  width: 1707px;
+  height: 593px;
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 430px;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: #090909;
+  user-select: none;
+  pointer-events: none;
+  transform: none;
+  transform-origin: left top;
+}
+
+.hero-echo-base.zl-wordmark { z-index: 2; }
+
+.hero-echo-outline.zl-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #646363;
+}
+
+@media (max-width: 767px) {
+  .hero-echo-base.zl-wordmark,
+  .hero-echo-outline.zl-wordmark { font-size: 470px; }
+}
