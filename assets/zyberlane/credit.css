@@ -344,3 +344,38 @@ a[data-zl-blocked] {
     font-size: clamp(52px, 20vw, 120px) !important;
   }
 }
+
+/* ── project cards: curated hero stills instead of video, whole card links out ── */
+.proj-webgl-canvas { display: none !important; }
+
+.proj-reel-video { display: none !important; }
+
+.proj-reel-card {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: #0a0a0a !important;
+}
+
+.proj-reel-card[data-proj-idx="0"] { background-image: url("/images/heroes/card-1.jpg") !important; }
+.proj-reel-card[data-proj-idx="1"] { background-image: url("/images/heroes/card-2.jpg") !important; }
+.proj-reel-card[data-proj-idx="2"] { background-image: url("/images/heroes/card-3.jpg") !important; }
+.proj-reel-card[data-proj-idx="3"] { background-image: url("/images/heroes/card-4.jpg") !important; }
+.proj-reel-card[data-proj-idx="4"] { background-image: url("/images/heroes/card-5.jpg") !important; }
+.proj-reel-card[data-proj-idx="5"] { background-image: url("/images/heroes/card-6.jpg") !important; }
+
+.proj-reel-cta { position: static !important; }
+
+.proj-reel-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  cursor: pointer;
+}
+
+.proj-reel-card:hover .proj-reel-cta {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #090909;
+  border-color: rgba(255, 255, 255, 0.92);
+}
