@@ -357,12 +357,12 @@ a[data-zl-blocked] {
   background-color: #0a0a0a !important;
 }
 
-.proj-reel-card[data-proj-idx="0"] { background-image: url("/images/heroes/card-1.jpg") !important; }
-.proj-reel-card[data-proj-idx="1"] { background-image: url("/images/heroes/card-2.jpg") !important; }
-.proj-reel-card[data-proj-idx="2"] { background-image: url("/images/heroes/card-3.jpg") !important; }
-.proj-reel-card[data-proj-idx="3"] { background-image: url("/images/heroes/card-4.jpg") !important; }
-.proj-reel-card[data-proj-idx="4"] { background-image: url("/images/heroes/card-5.jpg") !important; }
-.proj-reel-card[data-proj-idx="5"] { background-image: url("/images/heroes/card-6.jpg") !important; }
+.proj-reel-card[data-proj-idx="0"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-1.jpg") !important; }
+.proj-reel-card[data-proj-idx="1"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-2.jpg") !important; }
+.proj-reel-card[data-proj-idx="2"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-3.jpg") !important; }
+.proj-reel-card[data-proj-idx="3"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-4.jpg") !important; }
+.proj-reel-card[data-proj-idx="4"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-5.jpg") !important; }
+.proj-reel-card[data-proj-idx="5"] { background-image: url("/Dilux-Lane-Aperture-Website/images/heroes/card-6.jpg") !important; }
 
 .proj-reel-cta { position: static !important; }
 
